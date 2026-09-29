@@ -1,138 +1,121 @@
-import React from 'react'
-import { Shield, AlertTriangle, CheckCircle, X } from 'lucide-react'
-import logoImage from '@/assets/images/OSINTA2.png'
+import React, { useEffect, useRef } from 'react'
+import { ArrowRight, BookOpen, Fingerprint, Globe2, Info, LogOut, Scale, Shield, User } from 'lucide-react'
+import BrandSignature from '@components/Common/BrandSignature'
 import './DisclaimerModal.css'
 
-const DisclaimerModal = ({ onAccept, onDecline }) => {
-  const handleOverlayClick = (e) => {
-    // Evitar que se cierre al hacer click en el overlay
-    e.stopPropagation()
+const terms = [
+  {
+    title: 'Uso educativo y defensivo',
+    icon: BookOpen,
+    text: 'Las herramientas proporcionadas están destinadas exclusivamente para fines educativos, investigación académica y ciberseguridad defensiva.'
+  },
+  {
+    title: 'Responsabilidad del usuario',
+    icon: User,
+    text: 'Usted es el único responsable del uso que haga de estas herramientas. El mal uso, actividades ilegales o no éticas son responsabilidad exclusiva del usuario.'
+  },
+  {
+    title: 'Cumplimiento legal',
+    icon: Scale,
+    text: 'Debe cumplir con todas las leyes locales, nacionales e internacionales aplicables. No utilice estas herramientas para actividades ilegales.'
+  },
+  {
+    title: 'Límite de responsabilidad',
+    icon: Shield,
+    text: 'Los desarrolladores de OSINTArgy no se hacen responsables de ningún daño, pérdida o consecuencia derivada del uso de estas herramientas.'
+  },
+  {
+    title: 'Privacidad y ética',
+    icon: Fingerprint,
+    text: 'Respete la privacidad de las personas y utilice las herramientas de manera ética y responsable.'
+  },
+  {
+    title: 'Disponibilidad de herramientas',
+    icon: Globe2,
+    text: 'No garantizamos la disponibilidad, funcionamiento o precisión de herramientas externas de terceros. Los servicios externos pueden cambiar, fallar o discontinuarse sin previo aviso.'
   }
+]
+
+export default function DisclaimerModal({ onAccept, onDecline }) {
+  const dialogRef = useRef(null)
+  const titleRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    const previousOverflow = document.body.style.overflow
+    dialog.showModal()
+    titleRef.current?.focus({ preventScroll: true })
+    document.body.style.overflow = 'hidden'
+    return () => {
+      dialog.close()
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
 
   const handleDecline = () => {
-    // Cerrar la ventana o redirigir fuera del sitio
-    window.close()
-    // Si window.close() no funciona (navegadores modernos), redirigir a página externa
-    if (!window.closed) {
-      window.location.href = 'about:blank'
-    }
     onDecline()
+    window.close()
+    if (!window.closed) window.location.href = 'about:blank'
   }
 
   return (
-    <div className="disclaimer-modal-overlay" onClick={handleOverlayClick}>
-      <div className="disclaimer-modal">
-        <div className="disclaimer-header">
-          <div className="disclaimer-logo">
-            <img 
-              src={logoImage} 
-              alt="OSINT Argy Logo" 
-              className="disclaimer-logo-image"
-            />
+    <dialog
+      ref={dialogRef}
+      className="disclaimer-modal"
+      aria-labelledby="disclaimer-title"
+      aria-describedby="disclaimer-description"
+      onCancel={(event) => event.preventDefault()}
+    >
+      <div className="disclaimer-layout">
+        <aside className="disclaimer-welcome" aria-label="Bienvenida a OSINTArgy">
+          <BrandSignature className="disclaimer-brand" />
+          <div className="disclaimer-welcome-copy">
+            <span className="disclaimer-eyebrow">Inteligencia de fuentes abiertas</span>
+            <h2>Conectá fuentes. <br />Investigá con <br /><span>responsabilidad.</span></h2>
+            <p>Un espacio para aprender, explorar información pública y desarrollar investigaciones responsables.</p>
+          </div>
+          <div className="disclaimer-orbit" aria-hidden="true">
+            <div className="disclaimer-orbit-ring disclaimer-orbit-ring--outer" />
+            <div className="disclaimer-orbit-ring disclaimer-orbit-ring--inner" />
+            <span className="disclaimer-orbit-core"><Shield size={29} strokeWidth={1.4} /></span>
+          </div>
+          <p className="disclaimer-welcome-caption">Explorar. Conectar. Comprender.</p>
+        </aside>
+
+        <div className="disclaimer-reading">
+          <header className="disclaimer-header">
+            <span className="disclaimer-eyebrow">Antes de empezar</span>
+            <h1 id="disclaimer-title" ref={titleRef} tabIndex={-1}>Términos de uso <br />y responsabilidad</h1>
+            <p id="disclaimer-description">Desplazate para leer las condiciones antes de ingresar.</p>
+          </header>
+
+          <div className="disclaimer-content" role="region" aria-label="Condiciones de uso completas" tabIndex={0}>
+            <ol className="disclaimer-terms">
+              {terms.map(({ title, icon: Icon, text }) => (
+                <li key={title}>
+                  <span className="disclaimer-term-icon"><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
+                  <div><h2>{title}</h2><p>{text}</p></div>
+                </li>
+              ))}
+            </ol>
+            <section className="disclaimer-notice" aria-labelledby="disclaimer-notice-title">
+              <Info size={17} aria-hidden="true" />
+              <div>
+                <h2 id="disclaimer-notice-title">Aviso legal</h2>
+                <p>Esta plataforma se proporciona "tal como está" sin garantías de ningún tipo. El uso indebido de herramientas OSINT puede violar leyes de privacidad, ciberseguridad y otras regulaciones aplicables.</p>
+              </div>
+            </section>
           </div>
         </div>
 
-        <div className="disclaimer-content">
-          <div className="warning-section">
-            <AlertTriangle className="warning-icon" size={24} />
-            <h2>Descargo de Responsabilidad</h2>
+        <footer className="disclaimer-footer">
+          <p>Al seleccionar <strong>“Aceptar y continuar”</strong>, confirmás que leíste, entendiste y aceptás cumplir con este descargo de responsabilidad.</p>
+          <div className="disclaimer-actions">
+            <button type="button" className="disclaimer-button disclaimer-button--secondary" onClick={handleDecline} aria-label="Rechazar términos y salir"><LogOut size={17} aria-hidden="true" />Salir</button>
+            <button type="button" className="disclaimer-button disclaimer-button--primary" onClick={onAccept}>Aceptar y continuar<ArrowRight size={18} aria-hidden="true" /></button>
           </div>
-
-          <div className="disclaimer-text">
-            <p>
-              <strong>IMPORTANTE:</strong> Al utilizar OSINTArgy, usted acepta expresamente los siguientes términos:
-            </p>
-
-            <div className="disclaimer-points">
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Uso Educativo y Defensivo:</strong> Las herramientas proporcionadas están destinadas 
-                  exclusivamente para fines educativos, investigación académica y ciberseguridad defensiva.
-                </div>
-              </div>
-
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Responsabilidad del Usuario:</strong> Usted es el único responsable del uso que haga 
-                  de estas herramientas. El mal uso, actividades ilegales o no éticas son responsabilidad exclusiva del usuario.
-                </div>
-              </div>
-
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Cumplimiento Legal:</strong> Debe cumplir con todas las leyes locales, nacionales e 
-                  internacionales aplicables. No utilice estas herramientas para actividades ilegales.
-                </div>
-              </div>
-
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Límite de Responsabilidad:</strong> Los desarrolladores de OSINTArgy no se hacen 
-                  responsables de ningún daño, pérdida o consecuencia derivada del uso de estas herramientas.
-                </div>
-              </div>
-
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Privacidad y Ética:</strong> Respete la privacidad de las personas y utilice las 
-                  herramientas de manera ética y responsable.
-                </div>
-              </div>
-
-              <div className="disclaimer-point">
-                <CheckCircle size={16} className="point-icon" />
-                <div>
-                  <strong>Disponibilidad de Herramientas:</strong> No garantizamos la disponibilidad, 
-                  funcionamiento o precisión de herramientas externas de terceros. Los servicios externos 
-                  pueden cambiar, fallar o discontinuarse sin previo aviso.
-                </div>
-              </div>
-            </div>
-
-            <div className="legal-notice">
-              <p>
-                <strong>AVISO LEGAL:</strong> Esta plataforma se proporciona "tal como está" sin garantías 
-                de ningún tipo. El uso indebido de herramientas OSINT puede violar leyes de privacidad, 
-                ciberseguridad y otras regulaciones aplicables.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="disclaimer-actions">
-          <button 
-            className="btn-decline" 
-            onClick={handleDecline}
-            aria-label="Rechazar términos y salir"
-          >
-            <X size={20} />
-            Salir de la Página
-          </button>
-          
-          <button 
-            className="btn-accept" 
-            onClick={onAccept}
-            aria-label="Aceptar términos y continuar"
-          >
-            <CheckCircle size={20} />
-            Acepto los Términos
-          </button>
-        </div>
-
-        <div className="disclaimer-footer">
-          <p>
-            Al hacer click en "Acepto los Términos", confirma que ha leído, entendido y acepta 
-            cumplir con este descargo de responsabilidad.
-          </p>
-        </div>
+        </footer>
       </div>
-    </div>
+    </dialog>
   )
 }
-
-export default DisclaimerModal

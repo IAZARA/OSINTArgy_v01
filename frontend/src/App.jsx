@@ -46,7 +46,7 @@ const RouteLoading = () => (
   </div>
 )
 
-function AppContent() {
+function AppContent({ entryReady }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState(null)
   const location = useLocation()
@@ -101,12 +101,12 @@ function AppContent() {
 
   // Mostrar disclaimer si no ha sido aceptado
   if (!disclaimerAccepted) {
-    return (
+    return entryReady ? (
       <DisclaimerModal
         onAccept={acceptDisclaimer}
         onDecline={declineDisclaimer}
       />
-    )
+    ) : null
   }
 
   // Mostrar error si hay algún problema
@@ -243,7 +243,7 @@ function App() {
         aria-hidden={introVisible || undefined}
         style={{ visibility: introVisible ? 'hidden' : undefined }}
       >
-        <AppContent />
+        <AppContent entryReady={!introVisible} />
       </div>
       {introVisible && <GalaxyIntro onComplete={handleIntroComplete} />}
     </>

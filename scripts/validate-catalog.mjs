@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
+import { isDeepStrictEqual } from 'node:util'
 
 const repoRoot = new URL('..', import.meta.url)
 const toolsDir = new URL('../frontend/src/data/tools/', import.meta.url)
@@ -62,7 +63,7 @@ const listToolFiles = async () => {
     .sort()
 }
 
-const validateTool = ({ tool, file, categoryIds, subcategoryIds }) => {
+const validateTool = ({ tool, file, categoryIds, subcategoriesByCategory }) => {
   const errors = []
   const warnings = []
   const label = `${tool.id || '(sin-id)'} (${file})`
@@ -91,8 +92,8 @@ const validateTool = ({ tool, file, categoryIds, subcategoryIds }) => {
     errors.push(`${label}: category no existe en categories.json (${tool.category})`)
   }
 
-  if (tool.subcategory && !subcategoryIds.has(tool.subcategory)) {
-    errors.push(`${label}: subcategory no existe en categories.json (${tool.subcategory})`)
+  if (tool.subcategory && !subcategoriesByCategory.get(tool.category)?.has(tool.subcategory)) {
+    errors.push(`${label}: subcategory no pertenece a la categoría ${tool.category} (${tool.subcategory})`)
   }
 
   if (tool.type && !ALLOWED_TYPES.has(tool.type)) {
@@ -155,6 +156,7 @@ const main = async () => {
   const categories = categoriesData.categories || []
   const categoryIds = new Set(categories.map(category => category.id))
   const subcategoryIds = new Set(categories.flatMap(category => (category.subcategories || []).map(sub => sub.id)))
+  const subcategoriesByCategory = new Map(categories.map(category => [category.id, new Set((category.subcategories || []).map(sub => sub.id))]))
   const files = await listToolFiles()
   const allTools = []
   const errors = []
@@ -180,7 +182,7 @@ const main = async () => {
         warnings.push(`${tool.id || '(sin-id)'} (${file}): category del archivo (${data.category}) difiere de la herramienta (${tool.category})`)
       }
 
-      const result = validateTool({ tool, file, categoryIds, subcategoryIds })
+      const result = validateTool({ tool, file, categoryIds, subcategoriesByCategory })
       errors.push(...result.errors)
       warnings.push(...result.warnings)
     }
@@ -215,6 +217,15 @@ const main = async () => {
   } else {
     const catalogIds = new Set(allTools.map(entry => entry.tool.id).filter(Boolean))
     const fallbackIds = new Set(fallbackData.tools.map(tool => tool.id).filter(Boolean))
+    if (fallbackIds.size !== fallbackData.tools.length) {
+      errors.push('frontend/src/data/tools.json contiene IDs duplicados')
+    }
+    const fallbackById = new Map(fallbackData.tools.map(tool => [tool.id, tool]))
+    for (const { tool } of allTools) {
+      if (fallbackById.has(tool.id) && !isDeepStrictEqual(tool, fallbackById.get(tool.id))) {
+        errors.push(`frontend/src/data/tools.json tiene contenido desactualizado para ${tool.id}`)
+      }
+    }
     const missingInFallback = [...catalogIds].filter(id => !fallbackIds.has(id)).sort()
     const extraInFallback = [...fallbackIds].filter(id => !catalogIds.has(id)).sort()
 

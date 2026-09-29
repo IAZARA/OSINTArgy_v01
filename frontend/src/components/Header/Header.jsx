@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from '@/lib/router'
-import { Search, Menu, X, Target, Wrench, ChevronDown, Mail, Upload, User, Shield, Clock, TrendingUp, Info, GraduationCap, GitBranch, Network, Briefcase, FolderKanban, Plus } from 'lucide-react'
+import { Search, Menu, X, Target, Wrench, ChevronDown, Mail, Upload, User, Shield, Clock, TrendingUp, Info, GraduationCap, GitBranch, Network, Briefcase, FolderKanban, Plus, Cpu } from 'lucide-react'
 import { debounce } from '@utils/helpers'
 import { SEARCH } from '@utils/constants'
 import { useTools } from '@hooks/useTools'
@@ -394,6 +394,13 @@ const Header = ({
                 </div>
 
                 <div className="system-menu__section">
+                  <Link to="/ai-models" className="system-menu__item" onClick={() => setIsSystemMenuOpen(false)}>
+                    <Cpu size={16} />
+                    <div className="system-menu__item-content">
+                      <span className="system-menu__item-title">Modelos IA para OSINT</span>
+                      <span className="system-menu__item-description">Compará modelos, consultá fuentes y prepará una evaluación</span>
+                    </div>
+                  </Link>
                   <Link
                     to="/research"
                     className="system-menu__item"
@@ -600,6 +607,13 @@ const Header = ({
                 </div>
               </Link>
 
+              <Link to="/ai-models" className="mobile-system-action" onClick={() => setIsMenuOpen(false)}>
+                <Cpu size={16} />
+                <div className="mobile-system-action-content">
+                  <span className="mobile-system-action-title">Modelos IA para OSINT</span>
+                  <span className="mobile-system-action-description">Fichas, comparación y guías de uso</span>
+                </div>
+              </Link>
               <Link
                 to="/osint-flowcharts"
                 className="mobile-system-action"

@@ -24,8 +24,8 @@ test('frontend catalog loads every category file into the fallback dataset', () 
   assert.ok(tools.length > 0)
   assert.equal(fallbackTools.length, tools.length)
   assert.deepEqual(
-    fallbackTools.map(tool => tool.id).sort(),
-    tools.map(tool => tool.id).sort()
+    [...fallbackTools].sort((a, b) => a.id.localeCompare(b.id)),
+    [...tools].sort((a, b) => a.id.localeCompare(b.id))
   )
 })
 

@@ -1540,6 +1540,34 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "beginner"
+    },
+    {
+      "id": "gleif-lei-search",
+      "name": "GLEIF — LEI Search",
+      "description": "Buscador de identificadores LEI y datos de referencia de entidades jurídicas.",
+      "utility": "Desambiguar entidades por LEI y revisar relaciones declaradas disponibles; no cubre todas las empresas ni sustituye registros locales.",
+      "url": "https://search.gleif.org/",
+      "category": "buscadores-generales",
+      "subcategory": "busquedas-especializadas",
+      "tags": [
+        "empresas",
+        "lei",
+        "identidad corporativa",
+        "gleif"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "multi",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     }
   ]
 }

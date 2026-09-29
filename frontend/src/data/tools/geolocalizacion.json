@@ -1262,6 +1262,34 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "beginner"
+    },
+    {
+      "id": "conae-geoportal",
+      "name": "CONAE — Geoportal",
+      "description": "Visores de imágenes satelitales, emergencias y productos geoespaciales de CONAE.",
+      "utility": "Contrastar escenas con capas oficiales y revisar fecha, resolución y cobertura de cada producto.",
+      "url": "https://geoportal.conae.gov.ar/mapstore/",
+      "category": "geolocalizacion",
+      "subcategory": "mapas-satelitales",
+      "tags": [
+        "argentina",
+        "satélite",
+        "conae",
+        "geoespacial"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     }
   ]
 }

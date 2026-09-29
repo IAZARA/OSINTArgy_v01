@@ -290,8 +290,8 @@
     {
       "id": "twint",
       "name": "Twint",
-      "description": "Herramienta de scraping avanzado para Twitter sin usar la API oficial.",
-      "utility": "Extrae tweets, seguidores, y datos de perfiles de Twitter sin limitaciones de API.",
+      "description": "Proyecto de recolección de Twitter archivado por sus mantenedores; conservar como referencia histórica.",
+      "utility": "Consultar el código histórico. El repositorio está archivado y no se considera una integración operativa con X.",
       "url": "https://github.com/twintproject/twint",
       "category": "redes-sociales",
       "subcategory": "herramientas-analisis",
@@ -310,8 +310,8 @@
       "language": "en",
       "rating": 4.5,
       "usage_count": 7890,
-      "last_updated": "2025-06-19",
-      "status": "active",
+      "last_updated": "2026-09-29",
+      "status": "deprecated",
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "advanced"

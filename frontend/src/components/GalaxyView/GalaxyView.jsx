@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Briefcase, ExternalLink, FolderGit2, LayoutList, Sparkles, Star, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Briefcase, Cpu, ExternalLink, FolderGit2, LayoutList, Sparkles, Star, X } from 'lucide-react';
 import { useAuth } from '@hooks/useAuth';
 import { useFavorites, useToolHistory } from '@hooks/useTools';
 import { useCases } from '@/context/CaseContext';
@@ -8,7 +8,7 @@ import toast from 'react-hot-toast';
 import CatalogFilters from './CatalogFilters';
 import GalaxyMap from './GalaxyMap';
 import ToolCatalogList from './ToolCatalogList';
-import { DIFFICULTY_LABELS, EMPTY_FILTERS, filterCatalog, isRepository, LANGUAGE_LABELS, safeToolUrl, sortCatalog, TYPE_LABELS } from './catalogModel';
+import { DIFFICULTY_LABELS, EMPTY_FILTERS, filterCatalog, isRepository, LANGUAGE_LABELS, safeToolUrl, sortCatalog, STATUS_LABELS, TYPE_LABELS } from './catalogModel';
 import './GalaxyView.css';
 
 function ToolPreview({ tool, category, onClose, onAddCase, onOpenAndRecord, onOpen, caseName, favorite, onFavorite }) {
@@ -23,6 +23,8 @@ function ToolPreview({ tool, category, onClose, onAddCase, onOpenAndRecord, onOp
       <header className="catalog-tool-dialog__header"><div><span className="catalog-eyebrow">{category?.name || 'Fuente OSINT'}</span><h2 id="catalog-tool-dialog-title">{tool.name}</h2></div><button type="button" className="catalog-dialog-close" onClick={onClose} aria-label="Cerrar ficha"><X size={20} /></button></header>
       <div className="catalog-tool-dialog__body"><p className="catalog-tool-description">{tool.description}</p>{tool.utility && <section><h3>Para qué sirve</h3><p>{tool.utility}</p></section>}
         <dl className="catalog-tool-metadata">
+          <div><dt>Estado</dt><dd>{STATUS_LABELS[tool.status] || 'Sin confirmar'}</dd></div>
+          <div><dt>Actualización de ficha</dt><dd>{tool.last_updated || 'Sin informar'}</dd></div>
           <div><dt>Formato</dt><dd>{isRepository(tool) ? 'Repositorio · ' : ''}{TYPE_LABELS[tool.type] || tool.type || 'Sin informar'}</dd></div>
           <div><dt>Cobertura</dt><dd>{tool.region || 'Sin informar'}</dd></div>
           <div><dt>Acceso</dt><dd>{tool.is_free === true ? 'Acceso gratuito' : tool.is_free === false ? 'Pago / freemium' : 'Sin informar'}</dd></div>
@@ -88,7 +90,7 @@ export default function GalaxyView({ tools = [], categories = [], onCategorySele
     <div className="catalog-shell">
       <header className="catalog-hero">
         <div className="catalog-hero__copy"><span className="catalog-eyebrow"><span className="catalog-status-dot" /> OSINTArgy / Explorador de fuentes</span><h1>Conectá las piezas.<br /><span>Encontrá tu próxima fuente.</span></h1><p>De una pregunta a una pista: explorá herramientas, datos abiertos y repositorios para investigar con criterio.</p><div className="catalog-hero__stats"><span><strong>{tools.length}</strong> fuentes</span><span><strong>{categories.length}</strong> especialidades</span><span><FolderGit2 size={15} /><strong>{repositoryCount}</strong> repositorios</span></div></div>
-        <div className="catalog-hero__aside"><Link className="catalog-academy-link" to="/academy"><BookOpen size={19} aria-hidden="true" /><span>Aprendé a investigar<small>Explorá la Academia OSINT</small></span><ArrowUpRight size={19} /></Link><div className="catalog-view-switcher" role="group" aria-label="Vista del catálogo"><button type="button" className={viewMode === 'galaxy' ? 'is-active' : ''} aria-pressed={viewMode === 'galaxy'} onClick={() => setViewMode('galaxy')}><Sparkles size={17} /> Galaxia</button><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}><LayoutList size={17} /> Lista</button></div></div>
+        <div className="catalog-hero__aside"><Link className="catalog-academy-link" to="/ai-models"><Cpu size={19} aria-hidden="true" /><span>Modelos IA para OSINT<small>Compará opciones y prepará tu evaluación</small></span><ArrowUpRight size={19} /></Link><Link className="catalog-academy-link" to="/academy"><BookOpen size={19} aria-hidden="true" /><span>Aprendé a investigar<small>Explorá la Academia OSINT</small></span><ArrowUpRight size={19} /></Link><div className="catalog-view-switcher" role="group" aria-label="Vista del catálogo"><button type="button" className={viewMode === 'galaxy' ? 'is-active' : ''} aria-pressed={viewMode === 'galaxy'} onClick={() => setViewMode('galaxy')}><Sparkles size={17} /> Galaxia</button><button type="button" className={viewMode === 'list' ? 'is-active' : ''} aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}><LayoutList size={17} /> Lista</button></div></div>
       </header>
       <CatalogFilters tools={tools} categories={categories} category={categoryId} query={query} filters={filters} onFilter={(key, value) => setFilters((previous) => ({ ...previous, [key]: value }))} onCategory={selectCategory} onQuery={setQuery} onReset={resetFilters} count={filteredTools.length} sort={sort} onSort={setSort} expanded={expanded} onExpanded={setExpanded} />
       {viewMode === 'galaxy' ? <GalaxyMap isObscured={Boolean(toolPreview)} tools={filteredTools} categories={categories} selectedCategory={categoryId} onCategorySelect={selectCategory} onToolSelect={setToolPreview} onShowList={() => setViewMode('list')} onReset={resetFilters} /> : <><div className="catalog-list-options"><label><input type="checkbox" checked={grouped} onChange={(event) => setGrouped(event.target.checked)} /> Agrupar por categoría</label><span>Seleccioná una fuente para ver su ficha.</span></div><ToolCatalogList tools={filteredTools} categories={categories} onToolSelect={setToolPreview} onReset={resetFilters} grouped={grouped} /></>}

@@ -19,6 +19,7 @@ import './styles/maltego-theme.css'
 
 const GalaxyView = lazy(() => import('@components/GalaxyView/GalaxyView'))
 const ResearchCenter = lazy(() => import('@components/ResearchCenter/ResearchCenter'))
+const AIModels = lazy(() => import('@components/AIModels/AIModels'))
 const CaseLibrary = lazy(() => import('@components/Cases/CaseLibrary'))
 const OSINTFlowcharts = lazy(() => import('@components/OSINTFlowcharts/OSINTFlowcharts'))
 const InvestigationBoard = lazy(() => import('@components/InvestigationBoard/InvestigationBoard'))
@@ -70,6 +71,7 @@ function AppContent() {
     || isInvestigationRoute
     || isCaseLibraryRoute
     || isResearchCenterRoute
+    || location.pathname === '/ai-models'
   )
 
   // Manejar búsqueda
@@ -165,6 +167,7 @@ function AppContent() {
               }
             />
             <Route path="/research" element={<ResearchCenter tools={tools} />} />
+            <Route path="/ai-models" element={<AIModels />} />
             <Route path="/investigations" element={<CaseLibrary />} />
             <Route path="/osint-flowcharts" element={<OSINTFlowcharts />} />
             <Route path="/investigation-board/:caseId" element={<InvestigationBoard />} />

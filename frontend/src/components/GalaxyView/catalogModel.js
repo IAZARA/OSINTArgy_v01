@@ -1,6 +1,8 @@
 export const EMPTY_FILTERS = Object.freeze({
-  region: '', type: '', cost: '', registration: '', difficulty: '', language: '', repositoriesOnly: false
+  region: '', type: '', cost: '', registration: '', difficulty: '', language: '', status: '', repositoriesOnly: false
 });
+
+export const STATUS_LABELS = { active: 'Activo', deprecated: 'Discontinuado / archivado', offline: 'Fuera de línea', unknown: 'Sin confirmar' };
 
 export const TYPE_LABELS = {
   web: 'Sitio web', tool: 'Herramienta', api: 'API', cli: 'Línea de comandos', app: 'Aplicación',
@@ -40,6 +42,7 @@ export function filterCatalog(tools, { query = '', category = '', ...filters } =
     if (category && tool.category !== category) return false;
     if (filters.region && tool.region !== filters.region) return false;
     if (filters.type && tool.type !== filters.type) return false;
+    if (filters.status && tool.status !== filters.status) return false;
     if (filters.language && tool.language !== filters.language) return false;
     if (filters.difficulty && tool.difficulty_level !== filters.difficulty) return false;
     if (filters.cost && tool.is_free !== (filters.cost === 'free')) return false;

@@ -10,6 +10,19 @@ const tools = [
 ];
 const ids = (items) => items.map((item) => item.id);
 
+test('resource status combines with search and repository filters without assuming missing status is active', () => {
+  const catalog = [
+    { ...tools[0], status: 'active' },
+    { ...tools[1], status: 'deprecated' },
+    { ...tools[2], status: 'deprecated' },
+    tools[3]
+  ];
+  assert.deepEqual(ids(filterCatalog(catalog, { status: 'active' })), ['a']);
+  assert.deepEqual(ids(filterCatalog(catalog, { status: 'deprecated', repositoriesOnly: true })), ['c']);
+  assert.deepEqual(ids(filterCatalog(catalog, { status: 'deprecated', query: 'datos públicos' })), ['b']);
+  assert.equal(filterCatalog(catalog, EMPTY_FILTERS).length, 4);
+});
+
 test('combines all catalog facets, including repository detection without overriding CLI type', () => {
   const results = filterCatalog(tools, { ...EMPTY_FILTERS, query: 'arbol geografica', category: 'maps', region: 'argentina', type: 'cli', cost: 'free', registration: 'none', difficulty: 'beginner', language: 'es', repositoriesOnly: true });
   assert.deepEqual(ids(results), ['a']);

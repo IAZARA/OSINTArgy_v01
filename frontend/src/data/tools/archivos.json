@@ -660,6 +660,62 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "intermediate"
+    },
+    {
+      "id": "ocp-data-registry",
+      "name": "Open Contracting — Data Registry",
+      "description": "Registro de conjuntos de datos de contratación pública publicados en formato OCDS.",
+      "utility": "Descargar datos y consultar cobertura y problemas de calidad por publicador antes de comparar contrataciones.",
+      "url": "https://data.open-contracting.org/",
+      "category": "archivos",
+      "subcategory": "datos-abiertos",
+      "tags": [
+        "contrataciones",
+        "ocds",
+        "licitaciones",
+        "datos abiertos"
+      ],
+      "type": "dataset",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "world-bank-open-data",
+      "name": "Banco Mundial — Datos abiertos",
+      "description": "Indicadores de desarrollo con series por país y metadatos.",
+      "utility": "Comparar series oficiales y documentar unidad, período y revisiones; los indicadores agregados aportan contexto.",
+      "url": "https://data.worldbank.org/",
+      "category": "archivos",
+      "subcategory": "datos-abiertos",
+      "tags": [
+        "estadísticas",
+        "indicadores",
+        "banco mundial",
+        "datos abiertos"
+      ],
+      "type": "dataset",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "multi",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     }
   ]
 }

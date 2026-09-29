@@ -1541,6 +1541,34 @@
       "difficulty_level": "beginner"
     },
     {
+      "id": "gleif-lei-search",
+      "name": "GLEIF — LEI Search",
+      "description": "Buscador de identificadores LEI y datos de referencia de entidades jurídicas.",
+      "utility": "Desambiguar entidades por LEI y revisar relaciones declaradas disponibles; no cubre todas las empresas ni sustituye registros locales.",
+      "url": "https://search.gleif.org/",
+      "category": "buscadores-generales",
+      "subcategory": "busquedas-especializadas",
+      "tags": [
+        "empresas",
+        "lei",
+        "identidad corporativa",
+        "gleif"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "multi",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
       "id": "facebook-search",
       "name": "Facebook Search",
       "description": "Búsqueda nativa de personas, páginas, grupos y publicaciones visibles dentro de Facebook.",
@@ -1829,8 +1857,8 @@
     {
       "id": "twint",
       "name": "Twint",
-      "description": "Herramienta de scraping avanzado para Twitter sin usar la API oficial.",
-      "utility": "Extrae tweets, seguidores, y datos de perfiles de Twitter sin limitaciones de API.",
+      "description": "Proyecto de recolección de Twitter archivado por sus mantenedores; conservar como referencia histórica.",
+      "utility": "Consultar el código histórico. El repositorio está archivado y no se considera una integración operativa con X.",
       "url": "https://github.com/twintproject/twint",
       "category": "redes-sociales",
       "subcategory": "herramientas-analisis",
@@ -1849,8 +1877,8 @@
       "language": "en",
       "rating": 4.5,
       "usage_count": 7890,
-      "last_updated": "2025-06-19",
-      "status": "active",
+      "last_updated": "2026-09-29",
+      "status": "deprecated",
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "advanced"
@@ -6847,6 +6875,34 @@
       "difficulty_level": "beginner"
     },
     {
+      "id": "conae-geoportal",
+      "name": "CONAE — Geoportal",
+      "description": "Visores de imágenes satelitales, emergencias y productos geoespaciales de CONAE.",
+      "utility": "Contrastar escenas con capas oficiales y revisar fecha, resolución y cobertura de cada producto.",
+      "url": "https://geoportal.conae.gov.ar/mapstore/",
+      "category": "geolocalizacion",
+      "subcategory": "mapas-satelitales",
+      "tags": [
+        "argentina",
+        "satélite",
+        "conae",
+        "geoespacial"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
       "id": "tineye",
       "name": "TinEye",
       "description": "Motor de búsqueda inversa de imágenes.",
@@ -10487,6 +10543,90 @@
       "difficulty_level": "intermediate"
     },
     {
+      "id": "boletin-oficial-pba",
+      "name": "Boletín Oficial de la Provincia de Buenos Aires",
+      "description": "Publicaciones oficiales y judiciales de la provincia con búsqueda por fecha y sección.",
+      "utility": "Consultar avisos societarios y actos publicados; conservar número, fecha y ejemplar para citar la fuente.",
+      "url": "https://boletinoficial.gba.gob.ar/",
+      "category": "argentina-latam",
+      "subcategory": "registros-publicos-ar",
+      "tags": [
+        "argentina",
+        "buenos aires",
+        "boletín",
+        "sociedades"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "cnv-emisoras",
+      "name": "CNV — Emisoras y hechos relevantes",
+      "description": "Acceso oficial a información de entidades emisoras y hechos relevantes del mercado de capitales.",
+      "utility": "Consultar el buscador de regulados y publicaciones enlazadas por la CNV; la cobertura corresponde a entidades bajo su supervisión.",
+      "url": "https://www.argentina.gob.ar/cnv/empresas",
+      "category": "argentina-latam",
+      "subcategory": "registros-publicos-ar",
+      "tags": [
+        "argentina",
+        "empresas",
+        "cnv",
+        "hechos relevantes"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "cepalstat",
+      "name": "CEPALSTAT",
+      "description": "Portal de datos y publicaciones estadísticas de América Latina y el Caribe.",
+      "utility": "Contextualizar investigaciones con indicadores regionales, sus definiciones y períodos de referencia.",
+      "url": "https://statistics.cepal.org/portal/cepalstat/index.html?lang=es",
+      "category": "argentina-latam",
+      "subcategory": "bases-datos-gov",
+      "tags": [
+        "latam",
+        "cepal",
+        "estadísticas",
+        "datos abiertos"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "latam",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
       "id": "slydial",
       "name": "Slydial",
       "description": "Servicio que permite conectar directamente al buzón de voz sin hacer sonar el teléfono.",
@@ -12167,6 +12307,62 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "intermediate"
+    },
+    {
+      "id": "ocp-data-registry",
+      "name": "Open Contracting — Data Registry",
+      "description": "Registro de conjuntos de datos de contratación pública publicados en formato OCDS.",
+      "utility": "Descargar datos y consultar cobertura y problemas de calidad por publicador antes de comparar contrataciones.",
+      "url": "https://data.open-contracting.org/",
+      "category": "archivos",
+      "subcategory": "datos-abiertos",
+      "tags": [
+        "contrataciones",
+        "ocds",
+        "licitaciones",
+        "datos abiertos"
+      ],
+      "type": "dataset",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "world-bank-open-data",
+      "name": "Banco Mundial — Datos abiertos",
+      "description": "Indicadores de desarrollo con series por país y metadatos.",
+      "utility": "Comparar series oficiales y documentar unidad, período y revisiones; los indicadores agregados aportan contexto.",
+      "url": "https://data.worldbank.org/",
+      "category": "archivos",
+      "subcategory": "datos-abiertos",
+      "tags": [
+        "estadísticas",
+        "indicadores",
+        "banco mundial",
+        "datos abiertos"
+      ],
+      "type": "dataset",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "multi",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     },
     {
       "id": "oxt",
@@ -13947,6 +14143,342 @@
       "difficulty_level": "advanced"
     },
     {
+      "id": "bellingcat-toolkit",
+      "name": "Bellingcat — Online Investigation Toolkit",
+      "description": "Directorio colaborativo de herramientas para investigaciones de fuentes abiertas.",
+      "utility": "Encontrar guías de uso y limitaciones de herramientas de verificación, archivo y análisis geográfico.",
+      "url": "https://bellingcat.gitbook.io/toolkit",
+      "category": "utilidades-varios",
+      "subcategory": "recursos-educativos",
+      "tags": [
+        "osint",
+        "bellingcat",
+        "verificación",
+        "guías"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "github-repo-docling",
+      "name": "GitHub: Docling",
+      "description": "Conversión de documentos a representaciones estructuradas para análisis y búsqueda.",
+      "utility": "Preparar PDFs para un corpus con tablas y estructura; verificar la extracción contra cada página original.",
+      "url": "https://github.com/docling-project/docling",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "documentos",
+        "pdf",
+        "rag",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-gliner",
+      "name": "GitHub: GLiNER",
+      "description": "Biblioteca de extracción de entidades con etiquetas configurables.",
+      "utility": "Extraer menciones y conservar sus posiciones; resolver homónimos antes de crear vínculos.",
+      "url": "https://github.com/urchade/GLiNER",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "entidades",
+        "ner",
+        "ia",
+        "texto"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-paddleocr",
+      "name": "GitHub: PaddleOCR",
+      "description": "Herramientas y modelos de reconocimiento de texto y análisis documental.",
+      "utility": "Digitalizar escaneos; elegir el modelo de idioma y revisar cifras y nombres con el original.",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "ocr",
+        "documentos",
+        "ia",
+        "español"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-faster-whisper",
+      "name": "GitHub: faster-whisper",
+      "description": "Implementación de Whisper con CTranslate2 para transcripción.",
+      "utility": "Preparar transcripciones locales y revisar las marcas temporales; requiere pesos y un runtime compatible.",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "transcripción",
+        "audio",
+        "ia",
+        "whisper"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-sentence-transformers",
+      "name": "GitHub: Sentence Transformers",
+      "description": "Biblioteca de embeddings y reordenamiento de resultados.",
+      "utility": "Construir búsqueda semántica sobre fuentes recopiladas conservando sus referencias.",
+      "url": "https://github.com/huggingface/sentence-transformers",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "embeddings",
+        "rag",
+        "búsqueda",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-flagembedding",
+      "name": "GitHub: FlagEmbedding",
+      "description": "Herramientas de recuperación de texto y modelos de la familia BGE.",
+      "utility": "Evaluar recuperación densa o híbrida y reranking con preguntas del corpus de trabajo.",
+      "url": "https://github.com/FlagOpen/FlagEmbedding",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "bge",
+        "rag",
+        "búsqueda",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3-embedding",
+      "name": "GitHub: Qwen3 Embedding",
+      "description": "Código y ejemplos de modelos Qwen3 para embeddings y reranking.",
+      "utility": "Preparar consultas e índices documentales y evaluar relevancia; revisar la licencia de cada checkpoint.",
+      "url": "https://github.com/QwenLM/Qwen3-Embedding",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "embeddings",
+        "reranker",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3-vl",
+      "name": "GitHub: Qwen3-VL",
+      "description": "Repositorio de modelos Qwen3 para entrada visual y textual.",
+      "utility": "Describir señales de imágenes o video para revisión humana; las respuestas no prueban ubicación ni autenticidad.",
+      "url": "https://github.com/QwenLM/Qwen3-VL",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "visión",
+        "multimodal",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-llama-cpp",
+      "name": "GitHub: llama.cpp",
+      "description": "Motor de inferencia local para modelos compatibles con formato GGUF.",
+      "utility": "Ejecutar modelos compatibles en CPU o aceleradores; comprobar soporte del modelo, conversión y licencia de pesos.",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "inferencia local",
+        "gguf",
+        "modelos",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-mlx-lm",
+      "name": "GitHub: MLX LM",
+      "description": "Herramientas para ejecutar y ajustar modelos de lenguaje con MLX.",
+      "utility": "Evaluar modelos compatibles en Apple silicon y medir memoria y latencia con la configuración elegida.",
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "apple silicon",
+        "mlx",
+        "inferencia local",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3",
+      "name": "GitHub: Qwen3",
+      "description": "Repositorio de la familia Qwen3 con instrucciones de ejecución.",
+      "utility": "Preparar síntesis con fuentes aportadas y revisar cada cita; las licencias y requisitos dependen de la variante.",
+      "url": "https://github.com/QwenLM/Qwen3",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "lenguaje",
+        "síntesis",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
       "id": "maltego",
       "name": "Maltego",
       "description": "Plataforma de análisis de enlaces y visualización de datos para OSINT.",
@@ -14185,6 +14717,34 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "intermediate"
+    },
+    {
+      "id": "open-supply-hub",
+      "name": "Open Supply Hub",
+      "description": "Mapa y base de instalaciones de producción vinculadas a cadenas de suministro.",
+      "utility": "Explorar instalaciones y contribuciones públicas; revisar procedencia y fecha. Algunas funciones y servicios requieren cuenta o pago.",
+      "url": "https://opensupplyhub.org/",
+      "category": "analisis-visualizacion",
+      "subcategory": "mapeo-relaciones",
+      "tags": [
+        "empresas",
+        "suministro",
+        "instalaciones",
+        "mapas"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     },
     {
       "id": "osintargy-infrastructure-scanner",

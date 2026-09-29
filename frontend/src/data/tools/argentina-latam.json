@@ -1132,6 +1132,90 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "intermediate"
+    },
+    {
+      "id": "boletin-oficial-pba",
+      "name": "Boletín Oficial de la Provincia de Buenos Aires",
+      "description": "Publicaciones oficiales y judiciales de la provincia con búsqueda por fecha y sección.",
+      "utility": "Consultar avisos societarios y actos publicados; conservar número, fecha y ejemplar para citar la fuente.",
+      "url": "https://boletinoficial.gba.gob.ar/",
+      "category": "argentina-latam",
+      "subcategory": "registros-publicos-ar",
+      "tags": [
+        "argentina",
+        "buenos aires",
+        "boletín",
+        "sociedades"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "cnv-emisoras",
+      "name": "CNV — Emisoras y hechos relevantes",
+      "description": "Acceso oficial a información de entidades emisoras y hechos relevantes del mercado de capitales.",
+      "utility": "Consultar el buscador de regulados y publicaciones enlazadas por la CNV; la cobertura corresponde a entidades bajo su supervisión.",
+      "url": "https://www.argentina.gob.ar/cnv/empresas",
+      "category": "argentina-latam",
+      "subcategory": "registros-publicos-ar",
+      "tags": [
+        "argentina",
+        "empresas",
+        "cnv",
+        "hechos relevantes"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "argentina",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "cepalstat",
+      "name": "CEPALSTAT",
+      "description": "Portal de datos y publicaciones estadísticas de América Latina y el Caribe.",
+      "utility": "Contextualizar investigaciones con indicadores regionales, sus definiciones y períodos de referencia.",
+      "url": "https://statistics.cepal.org/portal/cepalstat/index.html?lang=es",
+      "category": "argentina-latam",
+      "subcategory": "bases-datos-gov",
+      "tags": [
+        "latam",
+        "cepal",
+        "estadísticas",
+        "datos abiertos"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "latam",
+      "language": "es",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     }
   ]
 }

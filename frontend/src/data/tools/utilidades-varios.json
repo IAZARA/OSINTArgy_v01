@@ -1236,6 +1236,342 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "advanced"
+    },
+    {
+      "id": "bellingcat-toolkit",
+      "name": "Bellingcat — Online Investigation Toolkit",
+      "description": "Directorio colaborativo de herramientas para investigaciones de fuentes abiertas.",
+      "utility": "Encontrar guías de uso y limitaciones de herramientas de verificación, archivo y análisis geográfico.",
+      "url": "https://bellingcat.gitbook.io/toolkit",
+      "category": "utilidades-varios",
+      "subcategory": "recursos-educativos",
+      "tags": [
+        "osint",
+        "bellingcat",
+        "verificación",
+        "guías"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
+    },
+    {
+      "id": "github-repo-docling",
+      "name": "GitHub: Docling",
+      "description": "Conversión de documentos a representaciones estructuradas para análisis y búsqueda.",
+      "utility": "Preparar PDFs para un corpus con tablas y estructura; verificar la extracción contra cada página original.",
+      "url": "https://github.com/docling-project/docling",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "documentos",
+        "pdf",
+        "rag",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-gliner",
+      "name": "GitHub: GLiNER",
+      "description": "Biblioteca de extracción de entidades con etiquetas configurables.",
+      "utility": "Extraer menciones y conservar sus posiciones; resolver homónimos antes de crear vínculos.",
+      "url": "https://github.com/urchade/GLiNER",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "entidades",
+        "ner",
+        "ia",
+        "texto"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-paddleocr",
+      "name": "GitHub: PaddleOCR",
+      "description": "Herramientas y modelos de reconocimiento de texto y análisis documental.",
+      "utility": "Digitalizar escaneos; elegir el modelo de idioma y revisar cifras y nombres con el original.",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "ocr",
+        "documentos",
+        "ia",
+        "español"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-faster-whisper",
+      "name": "GitHub: faster-whisper",
+      "description": "Implementación de Whisper con CTranslate2 para transcripción.",
+      "utility": "Preparar transcripciones locales y revisar las marcas temporales; requiere pesos y un runtime compatible.",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "transcripción",
+        "audio",
+        "ia",
+        "whisper"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-sentence-transformers",
+      "name": "GitHub: Sentence Transformers",
+      "description": "Biblioteca de embeddings y reordenamiento de resultados.",
+      "utility": "Construir búsqueda semántica sobre fuentes recopiladas conservando sus referencias.",
+      "url": "https://github.com/huggingface/sentence-transformers",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "embeddings",
+        "rag",
+        "búsqueda",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-flagembedding",
+      "name": "GitHub: FlagEmbedding",
+      "description": "Herramientas de recuperación de texto y modelos de la familia BGE.",
+      "utility": "Evaluar recuperación densa o híbrida y reranking con preguntas del corpus de trabajo.",
+      "url": "https://github.com/FlagOpen/FlagEmbedding",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "bge",
+        "rag",
+        "búsqueda",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3-embedding",
+      "name": "GitHub: Qwen3 Embedding",
+      "description": "Código y ejemplos de modelos Qwen3 para embeddings y reranking.",
+      "utility": "Preparar consultas e índices documentales y evaluar relevancia; revisar la licencia de cada checkpoint.",
+      "url": "https://github.com/QwenLM/Qwen3-Embedding",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "embeddings",
+        "reranker",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3-vl",
+      "name": "GitHub: Qwen3-VL",
+      "description": "Repositorio de modelos Qwen3 para entrada visual y textual.",
+      "utility": "Describir señales de imágenes o video para revisión humana; las respuestas no prueban ubicación ni autenticidad.",
+      "url": "https://github.com/QwenLM/Qwen3-VL",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "visión",
+        "multimodal",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-llama-cpp",
+      "name": "GitHub: llama.cpp",
+      "description": "Motor de inferencia local para modelos compatibles con formato GGUF.",
+      "utility": "Ejecutar modelos compatibles en CPU o aceleradores; comprobar soporte del modelo, conversión y licencia de pesos.",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "inferencia local",
+        "gguf",
+        "modelos",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-mlx-lm",
+      "name": "GitHub: MLX LM",
+      "description": "Herramientas para ejecutar y ajustar modelos de lenguaje con MLX.",
+      "utility": "Evaluar modelos compatibles en Apple silicon y medir memoria y latencia con la configuración elegida.",
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "apple silicon",
+        "mlx",
+        "inferencia local",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
+    },
+    {
+      "id": "github-repo-qwen3",
+      "name": "GitHub: Qwen3",
+      "description": "Repositorio de la familia Qwen3 con instrucciones de ejecución.",
+      "utility": "Preparar síntesis con fuentes aportadas y revisar cada cita; las licencias y requisitos dependen de la variante.",
+      "url": "https://github.com/QwenLM/Qwen3",
+      "category": "utilidades-varios",
+      "subcategory": "repos-populares-github",
+      "tags": [
+        "qwen",
+        "lenguaje",
+        "síntesis",
+        "ia"
+      ],
+      "type": "cli",
+      "indicators": [
+        "T"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "intermediate"
     }
   ]
 }

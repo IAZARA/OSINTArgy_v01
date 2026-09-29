@@ -240,6 +240,34 @@
       "requires_registration": false,
       "is_free": true,
       "difficulty_level": "intermediate"
+    },
+    {
+      "id": "open-supply-hub",
+      "name": "Open Supply Hub",
+      "description": "Mapa y base de instalaciones de producción vinculadas a cadenas de suministro.",
+      "utility": "Explorar instalaciones y contribuciones públicas; revisar procedencia y fecha. Algunas funciones y servicios requieren cuenta o pago.",
+      "url": "https://opensupplyhub.org/",
+      "category": "analisis-visualizacion",
+      "subcategory": "mapeo-relaciones",
+      "tags": [
+        "empresas",
+        "suministro",
+        "instalaciones",
+        "mapas"
+      ],
+      "type": "web",
+      "indicators": [
+        "D"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-09-29",
+      "status": "active",
+      "requires_registration": false,
+      "is_free": true,
+      "difficulty_level": "beginner"
     }
   ]
 }

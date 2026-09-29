@@ -36,7 +36,8 @@ La descripción corta del proyecto es: **Plataforma OSINT open source para inves
 - Catálogo curado de herramientas OSINT con categorías, tags, dificultad, región e indicadores de uso.
 - Bienvenida animada de cinco segundos con galaxia de estrellas y marca OSINTArgy, opción de saltar y movimiento reducido.
 - Galaxia con constelaciones animadas, órbitas suaves, estrellas titilantes y pulsos en las conexiones; etiquetas fijas, pausa manual y respeto por movimiento reducido. Incluye foco por categoría, zoom, desplazamiento y navegación por teclado.
-- Catálogo de 485 fuentes con búsqueda sin acentos y filtros combinables por región, tipo, costo, registro, dificultad, idioma y repositorio.
+- Catálogo de 505 recursos, incluidos 84 enlaces a repositorios, con búsqueda sin acentos y filtros combinables por región, tipo, costo, registro, dificultad, idioma, estado y repositorio.
+- Apartado **Modelos IA para OSINT** (`/ai-models`): ocho modelos de descarga gratuita con enlace directo a Hugging Face, filtros por tarea y entrada, comparación de hasta tres opciones, fichas descargables y creación de casos con checklist de evaluación. La ejecución de los modelos se realiza en el entorno del investigador.
 - Generador de dorks para Google, Yandex, Bing y DuckDuckGo.
 - Búsqueda de usernames en múltiples plataformas.
 - Módulos para OSINT de emails, análisis de archivos y reconocimiento de infraestructura.
@@ -246,6 +247,8 @@ Las herramientas se mantienen como JSON en `frontend/src/data/tools/` y datos ba
 - Ver [SECURITY.md](SECURITY.md) para reporte responsable y alcance.
 
 ## Catálogo
+
+La ampliación de fuentes y los criterios del apartado de IA están documentados en [docs/modelos-ia-y-fuentes.md](docs/modelos-ia-y-fuentes.md).
 
 El formato editorial del catálogo está documentado en [docs/catalogo.md](docs/catalogo.md). Usá `npm run sync:data` para actualizar el fallback del frontend y `npm run validate:data` para verificar estructura, IDs únicos, categorías, subcategorías, tipos, indicadores, campos obligatorios y sincronización.
 

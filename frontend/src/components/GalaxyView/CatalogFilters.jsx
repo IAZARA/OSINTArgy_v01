@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, Filter, FolderGit2, RotateCcw, Search, X } from 'lucide-react';
-import { catalogFacets, DIFFICULTY_LABELS, LANGUAGE_LABELS, TYPE_LABELS } from './catalogModel';
+import { catalogFacets, DIFFICULTY_LABELS, LANGUAGE_LABELS, STATUS_LABELS, TYPE_LABELS } from './catalogModel';
 
 const SelectFilter = ({ label, value, onChange, options, allLabel = 'Todas' }) => (
   <label className="catalog-filter-field">
@@ -38,6 +38,7 @@ export default function CatalogFilters({ tools, categories, category, query, fil
         <SelectFilter label="Registro" value={filters.registration} onChange={(value) => onFilter('registration', value)} options={[{ value: 'none', label: 'Sin registro' }, { value: 'required', label: 'Requiere registro' }]} allLabel="Cualquiera" />
         <SelectFilter label="Dificultad" value={filters.difficulty} onChange={(value) => onFilter('difficulty', value)} options={facet('difficulty_level', DIFFICULTY_LABELS)} />
         <SelectFilter label="Idioma" value={filters.language} onChange={(value) => onFilter('language', value)} options={facet('language', LANGUAGE_LABELS)} allLabel="Todos" />
+        <SelectFilter label="Estado del recurso" value={filters.status} onChange={(value) => onFilter('status', value)} options={facet('status', STATUS_LABELS)} allLabel="Todos" />
       </div>}
       <div className="catalog-results-bar">
         <p role="status"><strong>{count}</strong> de {tools.length} fuentes{category && <span> · {categories.find((item) => item.id === category)?.name}</span>}</p>
@@ -50,7 +51,7 @@ export default function CatalogFilters({ tools, categories, category, query, fil
         {query.trim() && <button type="button" onClick={() => onQuery('')} aria-label="Quitar búsqueda">“{query}” <X size={12} /></button>}
         {category && <button type="button" onClick={() => onCategory('')} aria-label="Quitar categoría">{categories.find((item) => item.id === category)?.name} <X size={12} /></button>}
         {Object.entries(filters).filter(([, value]) => Boolean(value)).map(([key, value]) => {
-          const labels = { region: `Región: ${value}`, type: TYPE_LABELS[value], cost: value === 'free' ? 'Acceso gratuito' : 'Pago / freemium', registration: value === 'none' ? 'Sin registro' : 'Requiere registro', difficulty: DIFFICULTY_LABELS[value], language: LANGUAGE_LABELS[value], repositoriesOnly: 'Solo repositorios' };
+          const labels = { region: `Región: ${value}`, type: TYPE_LABELS[value], cost: value === 'free' ? 'Acceso gratuito' : 'Pago / freemium', registration: value === 'none' ? 'Sin registro' : 'Requiere registro', difficulty: DIFFICULTY_LABELS[value], language: LANGUAGE_LABELS[value], status: STATUS_LABELS[value], repositoriesOnly: 'Solo repositorios' };
           return <button key={key} type="button" onClick={() => onFilter(key, key === 'repositoriesOnly' ? false : '')} aria-label={`Quitar filtro ${labels[key] || value}`}>{labels[key] || value} <X size={12} /></button>;
         })}
       </div>}

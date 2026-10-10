@@ -27,7 +27,7 @@ COPY . .
 RUN case "$VITE_CERTIFICATE_MODE" in local|server) ;; *) echo "VITE_CERTIFICATE_MODE must be local or server" >&2; exit 1 ;; esac \
     && VITE_API_URL="$VITE_API_URL" VITE_CERTIFICATE_MODE="$VITE_CERTIFICATE_MODE" npm exec -- vite build
 
-FROM nginx:1.27-alpine AS production
+FROM nginx:1.31-alpine AS production
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

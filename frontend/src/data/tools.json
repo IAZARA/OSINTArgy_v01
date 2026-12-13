@@ -3457,6 +3457,36 @@
       "difficulty_level": "intermediate"
     },
     {
+      "id": "usersearch",
+      "name": "UserSearch",
+      "description": "Plataforma OSINT para investigar nombres de usuario, correos electrónicos y teléfonos con fuentes públicas y premium integradas.",
+      "utility": "Reúne búsquedas de perfiles e identificadores en una sola plataforma para investigadores. Algunas búsquedas de nombres de usuario funcionan sin cuenta; el acceso completo requiere una cuenta y los datos premium son de pago. Los resultados son indicios que deben corroborarse con sus fuentes.",
+      "url": "https://usersearch.com/",
+      "category": "redes-sociales",
+      "subcategory": "verificacion-perfiles",
+      "tags": [
+        "username",
+        "email",
+        "teléfono",
+        "perfiles",
+        "freemium"
+      ],
+      "type": "web",
+      "indicators": [
+        "R",
+        "P"
+      ],
+      "region": "internacional",
+      "language": "en",
+      "rating": 0,
+      "usage_count": 0,
+      "last_updated": "2026-12-13",
+      "status": "active",
+      "requires_registration": true,
+      "is_free": false,
+      "difficulty_level": "beginner"
+    },
+    {
       "id": "hunter-io",
       "name": "Hunter.io",
       "description": "Herramienta para encontrar y verificar direcciones de correo electrónico.",
